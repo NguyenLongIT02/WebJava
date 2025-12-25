@@ -1,0 +1,4 @@
+# Eclipse JavaScript Validation
+*.js
+!node_modules /**
+!**/*.min.js

@@ -1,0 +1,27 @@
+{
+    "env": {
+        "browser": true,
+        "es2021": true
+    },
+    "parserOptions": {
+        "ecmaVersion": 2021,
+        "sourceType": "script",
+        "ecmaFeatures": {
+            "impliedStrict": true
+        }
+    },
+    "globals": {
+        "fetch": "readonly",
+        "FormData": "readonly",
+        "localStorage": "readonly",
+        "alert": "readonly",
+        "console": "readonly",
+        "document": "readonly",
+        "window": "readonly"
+    },
+    "rules": {
+        "no-unused-vars": "off",
+        "no-undef": "off",
+        "no-console": "off"
+    }
+}

@@ -1,0 +1,20 @@
+{
+    "compilerOptions": {
+        "target": "ES2021",
+        "module": "none",
+        "lib": [
+            "ES2021",
+            "DOM"
+        ],
+        "allowJs": true,
+        "checkJs": false,
+        "noEmit": true,
+        "moduleResolution": "node"
+    },
+    "include": [
+        "*.js"
+    ],
+    "exclude": [
+        "node_modules"
+    ]
+}

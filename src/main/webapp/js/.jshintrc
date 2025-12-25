@@ -1,0 +1,31 @@
+{
+    "esversion": 9,
+    "browser": true,
+    "devel": true,
+    "jquery": false,
+    "node": false,
+    "strict": false,
+    "globalstrict": false,
+    "undef": false,
+    "unused": false,
+    "eqeqeq": false,
+    "asi": true,
+    "boss": true,
+    "expr": true,
+    "loopfunc": true,
+    "supernew": true,
+    "validthis": true,
+    "laxbreak": true,
+    "laxcomma": true,
+    "multistr": true,
+    "sub": true,
+    "globals": {
+        "fetch": false,
+        "FormData": false,
+        "localStorage": false,
+        "alert": false,
+        "console": false,
+        "document": false,
+        "window": false
+    }
+}

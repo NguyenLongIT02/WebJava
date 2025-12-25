@@ -1,0 +1,265 @@
+/* ============================================
+   ADMIN RESPONSIVE STYLES
+   Áp dụng cho tất cả trang admin
+   ============================================ */
+
+/* Base Variables */
+:root {
+    --sidebar-width: 220px;
+    --header-height: 60px;
+    --primary-color: #28a745;
+    --secondary-color: #20c997;
+}
+
+/* ============================================
+   RESPONSIVE BREAKPOINTS
+   ============================================ */
+
+/* Desktop: >= 1200px (Default) */
+/* Tablet: 768px - 1199px */
+/* Mobile: < 768px */
+
+/* ============================================
+   TABLET (768px - 1199px)
+   ============================================ */
+@media (max-width: 1199px) {
+
+    /* Sidebar */
+    :root {
+        --sidebar-width: 180px;
+    }
+
+    .main-content {
+        margin-left: var(--sidebar-width);
+        padding: 20px;
+    }
+
+    /* Cards */
+    .order-card,
+    .product-card,
+    .user-card {
+        padding: 15px;
+    }
+
+    /* Tables */
+    table {
+        font-size: 0.85rem;
+    }
+
+    /* Buttons */
+    .btn-action {
+        padding: 5px 10px;
+        font-size: 0.75rem;
+    }
+}
+
+/* ============================================
+   MOBILE (< 768px)
+   ============================================ */
+@media (max-width: 767px) {
+
+    /* Sidebar - Hide on mobile */
+    .sidebar {
+        position: fixed;
+        left: -250px;
+        width: 250px;
+        height: 100vh;
+        transition: left 0.3s;
+        z-index: 1000;
+    }
+
+    .sidebar.active {
+        left: 0;
+    }
+
+    /* Main content - Full width */
+    .main-content {
+        margin-left: 0 !important;
+        padding: 15px;
+    }
+
+    /* Header */
+    .page-header {
+        padding: 1rem;
+        margin-bottom: 15px;
+    }
+
+    .page-header h4 {
+        font-size: 1.2rem;
+    }
+
+    /* Cards - Stack vertically */
+    .order-card .row,
+    .product-card .row,
+    .user-card .row {
+        flex-direction: column;
+    }
+
+    .order-card .col-md-2,
+    .order-card .col-md-3,
+    .product-card .col-md-3,
+    .product-card .col-md-4 {
+        width: 100%;
+        margin-bottom: 10px;
+    }
+
+    /* Action buttons - Stack */
+    .action-buttons {
+        flex-direction: column !important;
+        gap: 8px !important;
+    }
+
+    .btn-action {
+        width: 100%;
+        text-align: center;
+    }
+
+    /* Tables - Responsive */
+    .table-responsive {
+        overflow-x: auto;
+        -webkit-overflow-scrolling: touch;
+    }
+
+    table {
+        font-size: 0.75rem;
+        min-width: 600px;
+    }
+
+    table th,
+    table td {
+        padding: 8px 5px;
+    }
+
+    /* Forms */
+    .form-group {
+        margin-bottom: 15px;
+    }
+
+    .form-control {
+        font-size: 0.9rem;
+    }
+
+    /* Statistics cards */
+    .stats-card {
+        margin-bottom: 15px;
+    }
+
+    /* Charts */
+    canvas {
+        max-height: 250px !important;
+    }
+}
+
+/* ============================================
+   SMALL MOBILE (< 576px)
+   ============================================ */
+@media (max-width: 575px) {
+    .main-content {
+        padding: 10px;
+    }
+
+    .page-header {
+        padding: 0.75rem;
+    }
+
+    .page-header h4 {
+        font-size: 1rem;
+    }
+
+    .order-card,
+    .product-card,
+    .user-card {
+        padding: 12px;
+    }
+
+    .btn {
+        font-size: 0.8rem;
+        padding: 6px 12px;
+    }
+
+    /* Hide less important columns on very small screens */
+    .hide-on-mobile {
+        display: none !important;
+    }
+}
+
+/* ============================================
+   MOBILE MENU TOGGLE
+   ============================================ */
+.mobile-menu-toggle {
+    display: none;
+    position: fixed;
+    top: 10px;
+    left: 10px;
+    z-index: 1001;
+    background: var(--primary-color);
+    color: white;
+    border: none;
+    padding: 10px 15px;
+    border-radius: 5px;
+    cursor: pointer;
+}
+
+@media (max-width: 767px) {
+    .mobile-menu-toggle {
+        display: block;
+    }
+}
+
+/* ============================================
+   OVERLAY (for mobile sidebar)
+   ============================================ */
+.sidebar-overlay {
+    display: none;
+    position: fixed;
+    top: 0;
+    left: 0;
+    width: 100%;
+    height: 100%;
+    background: rgba(0, 0, 0, 0.5);
+    z-index: 999;
+}
+
+.sidebar-overlay.active {
+    display: block;
+}
+
+/* ============================================
+   UTILITY CLASSES
+   ============================================ */
+
+/* Text responsive */
+.text-responsive {
+    font-size: 1rem;
+}
+
+@media (max-width: 767px) {
+    .text-responsive {
+        font-size: 0.85rem;
+    }
+}
+
+/* Spacing responsive */
+.mb-responsive {
+    margin-bottom: 20px;
+}
+
+@media (max-width: 767px) {
+    .mb-responsive {
+        margin-bottom: 15px;
+    }
+}
+
+/* Grid responsive */
+.grid-responsive {
+    display: grid;
+    grid-template-columns: repeat(auto-fit, minmax(250px, 1fr));
+    gap: 20px;
+}
+
+@media (max-width: 767px) {
+    .grid-responsive {
+        grid-template-columns: 1fr;
+        gap: 15px;
+    }
+}

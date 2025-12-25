@@ -1,0 +1,525 @@
+<!DOCTYPE html>
+<html lang="en">
+
+<head>
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1.0">
+    <title>API Tester - Fruitables</title>
+    <style>
+        * {
+            margin: 0;
+            padding: 0;
+            box-sizing: border-box;
+        }
+
+        body {
+            font-family: Arial, sans-serif;
+            padding: 20px;
+            background: #f5f5f5;
+        }
+
+        .container {
+            max-width: 1200px;
+            margin: 0 auto;
+        }
+
+        h1 {
+            color: #333;
+            margin-bottom: 20px;
+        }
+
+        .section {
+            background: white;
+            padding: 20px;
+            margin-bottom: 20px;
+            border-radius: 8px;
+            box-shadow: 0 2px 4px rgba(0, 0, 0, 0.1);
+        }
+
+        .section h2 {
+            color: #4CAF50;
+            margin-bottom: 15px;
+            font-size: 20px;
+        }
+
+        .test-group {
+            margin-bottom: 15px;
+            padding-bottom: 15px;
+            border-bottom: 1px solid #eee;
+        }
+
+        .test-group:last-child {
+            border-bottom: none;
+        }
+
+        .test-group h3 {
+            font-size: 16px;
+            color: #666;
+            margin-bottom: 10px;
+        }
+
+        button {
+            background: #4CAF50;
+            color: white;
+            border: none;
+            padding: 10px 20px;
+            border-radius: 4px;
+            cursor: pointer;
+            margin: 5px;
+            font-size: 14px;
+        }
+
+        button:hover {
+            background: #45a049;
+        }
+
+        button.delete {
+            background: #f44336;
+        }
+
+        button.delete:hover {
+            background: #da190b;
+        }
+
+        button.update {
+            background: #2196F3;
+        }
+
+        button.update:hover {
+            background: #0b7dda;
+        }
+
+        .result {
+            background: #f9f9f9;
+            padding: 15px;
+            margin-top: 10px;
+            border-left: 4px solid #4CAF50;
+            border-radius: 4px;
+            max-height: 300px;
+            overflow-y: auto;
+        }
+
+        .result pre {
+            white-space: pre-wrap;
+            word-wrap: break-word;
+            font-size: 12px;
+        }
+
+        .error {
+            border-left-color: #f44336;
+            background: #ffebee;
+        }
+
+        .input-group {
+            margin: 10px 0;
+        }
+
+        .input-group label {
+            display: inline-block;
+            width: 120px;
+            font-weight: bold;
+        }
+
+        .input-group input,
+        .input-group select {
+            padding: 8px;
+            width: 300px;
+            border: 1px solid #ddd;
+            border-radius: 4px;
+        }
+    </style>
+</head>
+
+<body>
+    <div class="container">
+        <h1>🚀 API Tester - Fruitables</h1>
+        <p style="margin-bottom: 20px; color: #666;">Base URL:
+            <strong>http://localhost:8080/VegetableStoreManager/api</strong></p>
+
+        <!-- Authentication -->
+        <div class="section">
+            <h2>🔐 Authentication APIs</h2>
+
+            <div class="test-group">
+                <h3>Login</h3>
+                <div class="input-group">
+                    <label>Username:</label>
+                    <input type="text" id="loginUsername" value="admin">
+                </div>
+                <div class="input-group">
+                    <label>Password:</label>
+                    <input type="password" id="loginPassword" value="123">
+                </div>
+                <button onclick="testLogin()">Test Login</button>
+                <div id="loginResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>➕ Register New User</h3>
+                <div class="input-group">
+                    <label>Username:</label>
+                    <input type="text" id="regUsername" value="testuser">
+                </div>
+                <div class="input-group">
+                    <label>Email:</label>
+                    <input type="email" id="regEmail" value="test@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Password:</label>
+                    <input type="password" id="regPassword" value="123456">
+                </div>
+                <button onclick="testRegister()">Test Register</button>
+                <div id="registerResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Get Current User</h3>
+                <button onclick="testGetCurrentUser()">Test Get Current User</button>
+                <div id="currentUserResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Logout</h3>
+                <button onclick="testLogout()">Test Logout</button>
+                <div id="logoutResult"></div>
+            </div>
+        </div>
+
+        <!-- Products -->
+        <div class="section">
+            <h2>📦 Product APIs</h2>
+
+            <div class="test-group">
+                <h3>Get All Products</h3>
+                <button onclick="testGetProducts()">Test Get All Products</button>
+                <div id="productsResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Get Product by ID</h3>
+                <div class="input-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="productId" value="1">
+                </div>
+                <button onclick="testGetProductById()">Test Get Product</button>
+                <div id="productByIdResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Search Products</h3>
+                <div class="input-group">
+                    <label>Search Name:</label>
+                    <input type="text" id="searchName" value="apple">
+                </div>
+                <button onclick="testSearchProducts()">Test Search</button>
+                <div id="searchResult"></div>
+            </div>
+        </div>
+
+        <!-- Cart -->
+        <div class="section">
+            <h2>🛒 Cart APIs</h2>
+
+            <div class="test-group">
+                <h3>Get Cart</h3>
+                <button onclick="testGetCart()">Test Get Cart</button>
+                <div id="cartResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Add to Cart</h3>
+                <div class="input-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="addProductId" value="1">
+                </div>
+                <div class="input-group">
+                    <label>Quantity:</label>
+                    <input type="number" id="addQuantity" value="2">
+                </div>
+                <button onclick="testAddToCart()">Test Add to Cart</button>
+                <div id="addCartResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Update Cart</h3>
+                <div class="input-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="updateProductId" value="1">
+                </div>
+                <div class="input-group">
+                    <label>New Quantity:</label>
+                    <input type="number" id="updateQuantity" value="5">
+                </div>
+                <button class="update" onclick="testUpdateCart()">Test Update Cart</button>
+                <div id="updateCartResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Remove from Cart</h3>
+                <div class="input-group">
+                    <label>Product ID:</label>
+                    <input type="number" id="removeProductId" value="1">
+                </div>
+                <button class="delete" onclick="testRemoveFromCart()">Test Remove</button>
+                <div id="removeCartResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Clear Cart</h3>
+                <button class="delete" onclick="testClearCart()">Test Clear Cart</button>
+                <div id="clearCartResult"></div>
+            </div>
+        </div>
+
+        <!-- Categories -->
+        <div class="section">
+            <h2>📂 Category APIs</h2>
+
+            <div class="test-group">
+                <h3>Get All Categories</h3>
+                <button onclick="testGetCategories()">Test Get All Categories</button>
+                <div id="categoriesResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>Get Category by ID</h3>
+                <div class="input-group">
+                    <label>Category ID:</label>
+                    <input type="number" id="categoryId" value="1">
+                </div>
+                <button onclick="testGetCategoryById()">Test Get Category</button>
+                <div id="categoryByIdResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>➕ Create New Category</h3>
+                <div class="input-group">
+                    <label>Category Name:</label>
+                    <input type="text" id="newCategoryName" value="New Category">
+                </div>
+                <button onclick="testCreateCategory()">Test Create Category</button>
+                <div id="createCategoryResult"></div>
+            </div>
+        </div>
+
+        <!-- Users -->
+        <div class="section">
+            <h2>👥 User APIs (Admin)</h2>
+
+            <div class="test-group">
+                <h3>Get All Users</h3>
+                <button onclick="testGetUsers()">Test Get All Users</button>
+                <div id="usersResult"></div>
+            </div>
+
+            <div class="test-group">
+                <h3>➕ Create New User</h3>
+                <div class="input-group">
+                    <label>Username:</label>
+                    <input type="text" id="newUserUsername" value="newuser">
+                </div>
+                <div class="input-group">
+                    <label>Email:</label>
+                    <input type="email" id="newUserEmail" value="newuser@email.com">
+                </div>
+                <div class="input-group">
+                    <label>Password:</label>
+                    <input type="password" id="newUserPassword" value="123456">
+                </div>
+                <div class="input-group">
+                    <label>Role:</label>
+                    <select id="newUserRole">
+                        <option value="USER">USER</option>
+                        <option value="ADMIN">ADMIN</option>
+                    </select>
+                </div>
+                <button onclick="testCreateUser()">Test Create User</button>
+                <div id="createUserResult"></div>
+            </div>
+        </div>
+    </div>
+
+    <script>
+        var BASE_URL = 'http://localhost:8080/VegetableStoreManager/api';
+
+        function showResult(elementId, data, isError) {
+            var resultDiv = document.getElementById(elementId);
+            resultDiv.className = 'result' + (isError ? ' error' : '');
+            resultDiv.innerHTML = '<pre>' + JSON.stringify(data, null, 2) + '</pre>';
+        }
+
+        // Authentication
+        function testLogin() {
+            var username = document.getElementById('loginUsername').value;
+            var password = document.getElementById('loginPassword').value;
+
+            fetch(BASE_URL + '/auth/login', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, password: password })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('loginResult', data); })
+                .catch(function (err) { showResult('loginResult', { error: err.message }, true); });
+        }
+
+        function testRegister() {
+            var username = document.getElementById('regUsername').value;
+            var email = document.getElementById('regEmail').value;
+            var password = document.getElementById('regPassword').value;
+
+            fetch(BASE_URL + '/auth/register', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, email: email, password: password })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('registerResult', data); })
+                .catch(function (err) { showResult('registerResult', { error: err.message }, true); });
+        }
+
+        function testGetCurrentUser() {
+            fetch(BASE_URL + '/auth/me')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('currentUserResult', data); })
+                .catch(function (err) { showResult('currentUserResult', { error: err.message }, true); });
+        }
+
+        function testLogout() {
+            fetch(BASE_URL + '/auth/logout', { method: 'POST' })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('logoutResult', data); })
+                .catch(function (err) { showResult('logoutResult', { error: err.message }, true); });
+        }
+
+        // Products
+        function testGetProducts() {
+            fetch(BASE_URL + '/products')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('productsResult', data); })
+                .catch(function (err) { showResult('productsResult', { error: err.message }, true); });
+        }
+
+        function testGetProductById() {
+            var id = document.getElementById('productId').value;
+            fetch(BASE_URL + '/products/' + id)
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('productByIdResult', data); })
+                .catch(function (err) { showResult('productByIdResult', { error: err.message }, true); });
+        }
+
+        function testSearchProducts() {
+            var name = document.getElementById('searchName').value;
+            fetch(BASE_URL + '/products/search?name=' + encodeURIComponent(name))
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('searchResult', data); })
+                .catch(function (err) { showResult('searchResult', { error: err.message }, true); });
+        }
+
+        // Cart
+        function testGetCart() {
+            fetch(BASE_URL + '/cart')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('cartResult', data); })
+                .catch(function (err) { showResult('cartResult', { error: err.message }, true); });
+        }
+
+        function testAddToCart() {
+            var productId = document.getElementById('addProductId').value;
+            var quantity = document.getElementById('addQuantity').value;
+
+            fetch(BASE_URL + '/cart/add', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: parseInt(productId), quantity: parseInt(quantity) })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('addCartResult', data); })
+                .catch(function (err) { showResult('addCartResult', { error: err.message }, true); });
+        }
+
+        function testUpdateCart() {
+            var productId = document.getElementById('updateProductId').value;
+            var quantity = document.getElementById('updateQuantity').value;
+
+            fetch(BASE_URL + '/cart/update', {
+                method: 'PUT',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ productId: parseInt(productId), quantity: parseInt(quantity) })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('updateCartResult', data); })
+                .catch(function (err) { showResult('updateCartResult', { error: err.message }, true); });
+        }
+
+        function testRemoveFromCart() {
+            var productId = document.getElementById('removeProductId').value;
+            fetch(BASE_URL + '/cart/remove/' + productId, { method: 'DELETE' })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('removeCartResult', data); })
+                .catch(function (err) { showResult('removeCartResult', { error: err.message }, true); });
+        }
+
+        function testClearCart() {
+            fetch(BASE_URL + '/cart/clear', { method: 'DELETE' })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('clearCartResult', data); })
+                .catch(function (err) { showResult('clearCartResult', { error: err.message }, true); });
+        }
+
+        // Categories
+        function testGetCategories() {
+            fetch(BASE_URL + '/categories')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('categoriesResult', data); })
+                .catch(function (err) { showResult('categoriesResult', { error: err.message }, true); });
+        }
+
+        function testGetCategoryById() {
+            var id = document.getElementById('categoryId').value;
+            fetch(BASE_URL + '/categories/' + id)
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('categoryByIdResult', data); })
+                .catch(function (err) { showResult('categoryByIdResult', { error: err.message }, true); });
+        }
+
+        function testCreateCategory() {
+            var name = document.getElementById('newCategoryName').value;
+
+            fetch(BASE_URL + '/categories', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ name: name })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('createCategoryResult', data); })
+                .catch(function (err) { showResult('createCategoryResult', { error: err.message }, true); });
+        }
+
+        // Users
+        function testGetUsers() {
+            fetch(BASE_URL + '/users')
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('usersResult', data); })
+                .catch(function (err) { showResult('usersResult', { error: err.message }, true); });
+        }
+
+        function testCreateUser() {
+            var username = document.getElementById('newUserUsername').value;
+            var email = document.getElementById('newUserEmail').value;
+            var password = document.getElementById('newUserPassword').value;
+            var role = document.getElementById('newUserRole').value;
+
+            fetch(BASE_URL + '/users', {
+                method: 'POST',
+                headers: { 'Content-Type': 'application/json' },
+                body: JSON.stringify({ username: username, email: email, password: password, role: role })
+            })
+                .then(function (r) { return r.json(); })
+                .then(function (data) { showResult('createUserResult', data); })
+                .catch(function (err) { showResult('createUserResult', { error: err.message }, true); });
+        }
+    </script>
+</body>
+
+</html>
